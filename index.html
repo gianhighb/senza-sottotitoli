@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scegli il tuo posto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: elegante, notturno, sobrio: una sala prima che si spengano le luci
+   IDEA: la pagina si comporta come un fotogramma con sottotitolo: didascalie gialle tra parentesi quadre
+   PICTURE: la pianta della sala, grande, con i settori nei colori coreani (obangsaek)
+   COLOUR and TYPE: nero profondo, rosso, blu e bianco per i settori, giallo solo per le didascalie; Noto Serif KR + Inter
+   LAYOUT: una colonna da telefono: tariffa, pianta, posti, riepilogo fisso in basso */
+:root{color-scheme:dark;--bg:#0b0b0d;--panel:#16161a;--line:#2a2a31;--ink:#f3f1ec;--mute:#a7a4a0;--cap:#f2c230;--s1:#c8263a;--s2:#2f62c4;--s3:#e9e6df;--ok:#3aa56b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:120px}
+h1,h2{font-family:"Noto Serif KR",Georgia,serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+.cap{color:var(--cap);font-weight:500}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--cap);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.proto{background:#1d1a10;color:#e8d79a;font-size:13px;text-align:center;padding:7px 12px;border-bottom:1px solid #3b3417}
+.hero{padding-top:26px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.hero .k{font-family:"Noto Serif KR",serif;font-size:15px;color:var(--mute)}
+.hero h1{font-size:clamp(30px,8vw,44px);margin:6px 0 10px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute);font-size:15px}
+.hero .meta b{color:var(--ink);font-weight:600}
+.src{display:none;margin-top:12px;font-size:13px;color:var(--mute)}
+.src.on{display:block}
+</style>
+<div class="proto">Prototipo didattico · nessun acquisto reale · nessun dato raccolto</div>
+<header class="wrap hero">
+  <div class="k">자막 없이 · Senza sottotitoli</div>
+  <h1>Seoul Philharmonic Orchestra</h1>
+  <p class="cap" style="margin:0 0 10px">[scegli dove ascoltarla]</p>
+  <div class="meta">
+    <span><b>Lunedì 10 maggio 2027</b>, ore 20:00</span>
+    <span>Sala Santa Cecilia, Roma</span>
+    <span>Jaap van Zweden · Jaehong Park</span>
+  </div>
+  <div class="meta" style="margin-top:4px"><span>Rachmaninoff, Concerto per pianoforte n. 3 · Čajkovskij, Sinfonia n. 5</span></div>
+  <div class="src" id="src"></div>
+</header>
+
+<style>
+.unl{display:none;margin-top:16px;background:#1d1a10;border:1px solid #5a4a14;border-radius:12px;padding:14px 16px}
+.unl.on{display:block}
+.unl b{font-size:18px}
+.lis{display:none;margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;align-items:center;gap:14px}
+.lis.on{display:flex}
+.play{width:52px;height:52px;border-radius:50%;background:var(--cap);border:0;color:#111;font-size:20px;flex:none;cursor:pointer}
+.why{padding-top:18px}
+.why ul{margin:8px 0 0;padding-left:18px;color:var(--mute)}
+.why li{margin:4px 0}.why li b{color:var(--ink);font-weight:600}
+</style>
+<div class="wrap">
+  <div class="unl" id="unl"><b>Tariffa under 35 sbloccata</b><br><span style="color:var(--mute);font-size:14px">15 € nel 3° settore, 25 € nel 2°, oppure 2 posti a 25 € in tutto. 600 posti fino al 25 aprile; documento all'ingresso.</span></div>
+  <section class="why" style="padding-top:18px">
+    <h2 style="font-size:24px">Seoul contro il tuo divano</h2>
+    <p class="cap" style="margin:4px 0 10px">[mai stato a un concerto? due cose incluse nel biglietto under 35]</p>
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px">
+      <div style="background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--s1);border-radius:12px;padding:12px 14px"><b>Se vince il divano</b><p style="margin:6px 0 0;color:var(--mute);font-size:14px">Garanzia della prima volta: all'intervallo vai al banco nel foyer con biglietto e documento e ti ridiamo i soldi sulla carta.</p></div>
+      <div style="background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--s2);border-radius:12px;padding:12px 14px"><b>Se vince Seoul</b><p style="margin:6px 0 0;color:var(--mute);font-size:14px">Cabina fotografica coreana nel foyer, prima del concerto e all'intervallo: torni a casa con la tua striscia di quattro scatti.</p></div>
+    </div>
+  </section>
+  <div class="lis" id="lis"><button class="play" id="play" aria-label="Ascolta l'anteprima">&#9654;</button><div><b>Ascolta 30 secondi</b><br><span style="color:var(--mute);font-size:14px" id="listxt">Rachmaninoff, Concerto n. 3. Anteprima audio fornita dall'orchestra (non inclusa nel prototipo).</span></div></div>
+  <section class="why">
+    <h2 style="font-size:22px">Perché esserci</h2>
+    <ul>
+      <li><b>Jaap van Zweden</b>, direttore musicale dell'orchestra dal 2024, in passato alla New York Philharmonic.</li>
+      <li><b>Jaehong Park</b>, primo premio al Concorso Busoni di Bolzano nel 2021.</li>
+      <li>Dopo Roma, il 12 maggio l'orchestra apre il <b>Festival di Praga</b>.</li>
+      <li><b>Under 35:</b> stesso concerto, stessa sala, stessi interpreti. Cambia solo il prezzo.</li>
+    </ul>
+  </section>
+</div>
+
+<style>
+.step{padding-top:22px;padding-bottom:6px}
+.step h2{font-size:22px;margin-bottom:12px}
+.step h2 small{font:500 13px Inter,sans-serif;color:var(--mute);margin-left:8px}
+.tar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tar button{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 10px;text-align:left;cursor:pointer;min-height:44px}
+.tar button b{display:block;font-size:15px}
+.tar button span{display:block;font-size:13px;color:var(--mute);line-height:1.35;margin-top:3px}
+.tar button.lock{opacity:.6}.tar button.lock b::after{content:' · bloccata';font-weight:500;color:var(--cap)}
+.tar button[aria-pressed=true]{border-color:var(--cap);background:#201d12}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+@media(max-width:420px){.tar{grid-template-columns:1fr}}
+</style>
+<section class="wrap step">
+  <h2>1 · Tariffa</h2>
+  <div class="tar" id="tar">
+    <button data-t="int" aria-pressed="true"><b>Intero</b><span>50 · 40 · 25 €</span></button>
+    <button data-t="u35" aria-pressed="false"><b>Under 35</b><span>da 15 € · con link o QR</span></button>
+    <button data-t="due" aria-pressed="false"><b>In due</b><span>2 under 35, 3° settore, 25 € in tutto</span></button>
+  </div>
+  <p class="note" id="tnote">Fino a 6 posti per ordine.</p>
+  <form id="codef" style="display:none;margin-top:12px;gap:8px;flex-wrap:wrap"><input id="code" placeholder="Codice della campagna" autocomplete="off" style="flex:1;min-width:160px;font:16px Inter,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)"><button class="go" style="min-height:44px">Sblocca</button><p class="note" style="width:100%;margin:4px 0 0">La tariffa under 35 si sblocca dal QR delle locandine o dal link dei nostri social. Codice di prova del prototipo: SEOUL15.</p></form>
+</section>
+
+<style>
+.mapbox{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
+#map{display:block;width:100%;height:auto}
+#map .blk{cursor:pointer;transition:opacity .15s}
+#map .blk.off{opacity:.18;cursor:not-allowed}
+#map .blk.sel path{stroke:var(--cap);stroke-width:3}
+#map text{pointer-events:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+</style>
+<section class="wrap step">
+  <h2>2 · Settore <small>tocca un blocco sulla pianta</small></h2>
+  <div class="mapbox">
+    <svg id="map" viewBox="0 0 400 430" role="img" aria-label="Pianta schematica della Sala Santa Cecilia divisa in settori"></svg>
+    <div class="legend" id="legend"></div>
+  </div>
+  <p class="note">Pianta schematica, non in scala: la Sala Santa Cecilia ha 2.744 posti disposti a terrazze intorno all'orchestra.</p>
+</section>
+
+<style>
+.seats{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 10px 12px;overflow-x:auto}
+.stage{margin:0 auto 12px;width:70%;text-align:center;font-size:12px;color:var(--mute);border-top:2px solid var(--line);padding-top:4px}
+.row{display:flex;align-items:center;gap:4px;width:max-content;margin:4px auto}
+.row .rl{width:18px;font-size:12px;color:var(--mute);text-align:center;flex:none}
+.st{width:22px;height:22px;border-radius:6px 6px 3px 3px;border:1px solid var(--line);background:#24242b;cursor:pointer;padding:0;flex:none}
+.st.free{background:var(--c);opacity:.55;border-color:transparent}
+.st.free:hover{opacity:.85}
+.st.busy{background:#1b1b20;cursor:not-allowed;background-image:linear-gradient(45deg,transparent 45%,#333 45%,#333 55%,transparent 55%)}
+.st.on{background:var(--cap);opacity:1;border-color:#fff}
+.empty{color:var(--mute);font-size:15px;padding:18px 6px;text-align:center}
+@media(max-width:420px){.st{width:14px;height:16px;border-radius:4px 4px 2px 2px}.row{gap:2px}.row .rl{width:12px}}
+</style>
+<section class="wrap step">
+  <h2>3 · Posti <small id="blkname"></small></h2>
+  <div class="seats" id="seats"><div class="empty">Scegli prima un blocco sulla pianta.</div></div>
+</section>
+
+<style>
+.faq{padding-top:26px;padding-bottom:10px}
+.faq h2{font-size:22px;margin-bottom:6px}
+.faq details{border-top:1px solid var(--line);padding:12px 0}
+.faq summary{cursor:pointer;font-weight:600;min-height:28px}
+.faq p{margin:8px 0 0;color:var(--mute)}
+.foot{font-size:13px;color:var(--mute);padding-top:20px;padding-bottom:30px;border-top:1px solid var(--line);margin-top:10px}
+</style>
+<section class="wrap faq">
+  <h2>La prima volta in sala?</h2>
+  <p class="cap" style="margin:0 0 6px">[non c'è nulla da sapere prima]</p>
+  <details><summary>Quanto dura?</summary><p>Circa due ore, con un intervallo tra il concerto per pianoforte e la sinfonia.</p></details>
+  <details><summary>Quando si applaude?</summary><p>Alla fine di ogni brano, quando il direttore abbassa le braccia. Se hai un dubbio, segui la sala.</p></details>
+  <details><summary>Come mi vesto?</summary><p>Come ti senti a tuo agio. Non serve un abito da sera.</p></details>
+  <details><summary>Come funziona la garanzia della prima volta?</summary><p>Vale per chi ha meno di 35 anni, è al primo concerto e compra con il link o il QR della campagna. Serve un documento. Si chiede solo all'intervallo, al banco nel foyer: il biglietto viene annullato e il prezzo pagato torna sulla carta in pochi giorni.</p></details>
+  <details><summary>Che cos'è «Prima fila Seoul»?</summary><p>Gli under 35 siedono vicini, in blocchi riservati, e possono usare gratis la cabina fotografica nel foyer prima del concerto e all'intervallo.</p></details>
+</section>
+<footer class="wrap foot">
+  Prototipo per un progetto di gruppo del corso di Communication Management, Università Cattolica del Sacro Cuore, Roma. Pianta schematica e capienze per settore indicative; tariffe e contingenti come da proposta di campagna. Nella campagna reale il pulsante finale apre la biglietteria ufficiale con posti e tariffa già scelti.
+</footer>
+
+<style>
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(11,11,13,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px)}
+.bar .wrap{display:flex;align-items:center;gap:12px;padding-top:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+.bar .sum{flex:1;font-size:14px;color:var(--mute);line-height:1.35}
+.bar .sum b{color:var(--ink);font-size:20px;font-weight:700;white-space:nowrap}
+.go{background:var(--cap);color:#111;border:0;border-radius:10px;padding:0 18px;min-height:48px;font-weight:700;cursor:pointer;white-space:nowrap}
+.go:disabled{background:#3a3a40;color:#88868a;cursor:not-allowed}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:18px;z-index:5}
+.dlg.on{display:flex}
+.dlg .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;max-width:440px}
+.dlg h2{font-size:24px;margin-bottom:8px}
+.dlg p{color:var(--mute);margin:8px 0}
+.dlg .x{margin-top:14px}
+</style>
+<div class="bar"><div class="wrap">
+  <div class="sum" id="sum">Nessun posto scelto</div>
+  <button class="go" id="go" disabled>Continua</button>
+</div></div>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgt"><div class="card">
+  <h2 id="dlgt">Fine del prototipo</h2>
+  <p class="cap">[qui si apre la biglietteria ufficiale]</p>
+  <p id="dlgsum"></p>
+  <p>Nella campagna reale questo pulsante passa posti e tariffa alla biglietteria ufficiale, dove si paga. Per la tariffa under 35 all'ingresso si mostra un documento.</p>
+  <button class="go x" id="close">Torna alla pianta</button>
+</div></div>
+
+<script>
+{
+const SECT={1:{n:'1° settore',c:'var(--s1)',p:{int:50,u35:null,due:null}},2:{n:'2° settore',c:'var(--s2)',p:{int:40,u35:25,due:null}},3:{n:'3° settore',c:'var(--s3)',p:{int:25,u35:15,due:12.5}}};
+// Blocchi schematici: id, nome, settore, poligono, centro etichetta, file, posti per fila
+const B=[
+ {id:'C',n:'Dietro l\'orchestra',s:3,d:'M120 28 L280 28 L268 70 L132 70 Z',l:[200,54],r:5,k:16},
+ {id:'LA',n:'Terrazza sinistra alta',s:3,d:'M18 90 L70 70 L92 170 L36 190 Z',l:[54,136],r:6,k:12},
+ {id:'RA',n:'Terrazza destra alta',s:3,d:'M382 90 L330 70 L308 170 L364 190 Z',l:[346,136],r:6,k:12},
+ {id:'LB',n:'Terrazza sinistra',s:2,d:'M80 80 L120 82 L132 200 L100 214 Z',l:[109,150],r:7,k:12},
+ {id:'RB',n:'Terrazza destra',s:2,d:'M320 80 L280 82 L268 200 L300 214 Z',l:[291,150],r:7,k:12},
+ {id:'P1',n:'Platea A',s:1,d:'M142 196 L258 196 L266 250 L134 250 Z',l:[200,228],r:8,k:16},
+ {id:'P2',n:'Platea B',s:1,d:'M132 258 L268 258 L276 310 L124 310 Z',l:[200,289],r:8,k:18},
+ {id:'LP',n:'Platea laterale sinistra',s:2,d:'M44 204 L120 218 L114 310 L56 300 Z',l:[86,262],r:8,k:12},
+ {id:'RP',n:'Platea laterale destra',s:2,d:'M356 204 L280 218 L286 310 L344 300 Z',l:[314,262],r:8,k:12},
+ {id:'G1',n:'Galleria sinistra',s:3,d:'M40 318 L122 326 L118 400 L54 388 Z',l:[84,362],r:7,k:14},
+ {id:'G2',n:'Galleria centrale',s:3,d:'M132 324 L268 324 L262 410 L138 410 Z',l:[200,370],r:7,k:18},
+ {id:'G3',n:'Galleria destra',s:3,d:'M360 318 L278 326 L282 400 L346 388 Z',l:[316,362],r:7,k:14}
+];
+const st={t:'int',b:null,sel:[]};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=v=>(Number.isInteger(v)?v:v.toFixed(2).replace('.',','))+' €';
+const max=()=>st.t==='int'?6:st.t==='u35'?1:2;
+const ok=b=>SECT[b.s].p[st.t]!=null;
+const ROWS='ABCDEFGHIJ';
+const busy=(b,r,k)=>{let h=0;for(const ch of b.id+r+'-'+k)h=(h*31+ch.charCodeAt(0))%997;return h%10<4;};
+
+const SRC={'qr-metro':'QR della locandina in metro, fermata Flaminio','qr-uni':'QR della locandina in università','ig-storia':'link della storia Instagram','tiktok':'link del video TikTok','creator':'link di un creator','qr-auditorium':'QR della locandina all\'Auditorium'};
+let unlocked=false;
+const showSrc=()=>{const h=location.hash.replace('#','');const el=$('src');if(SRC[h])unlocked=true;$('lis').classList.toggle('on',h==='qr-metro'||h==='tiktok');lockUI();if(SRC[h]){el.innerHTML='Sei arrivato da: <b style="color:var(--ink)">'+esc(SRC[h])+'</b> <span class="cap">[ogni canale ha il suo codice]</span>';el.classList.add('on');}else el.classList.remove('on');};
+
+function drawMap(){
+  let h='<rect x="150" y="80" width="100" height="100" rx="14" fill="#2b2620" stroke="#4a4236"/><text x="200" y="128" text-anchor="middle" font-size="12" fill="#bdb6a8" font-family="Inter">Orchestra</text><text x="200" y="146" text-anchor="middle" font-size="11" fill="#8d877c" font-family="Inter">e pianoforte</text>';
+  for(const b of B){const on=ok(b),sel=st.b===b.id;
+    h+='<g class="blk'+(on?'':' off')+(sel?' sel':'')+'" data-b="'+b.id+'" tabindex="'+(on?0:-1)+'" role="button" aria-label="'+esc(b.n+', '+SECT[b.s].n)+'"><path d="'+b.d+'" fill="'+SECT[b.s].c+'" fill-opacity="'+(sel?.95:.7)+'" stroke="#0b0b0d" stroke-width="2"/><text x="'+b.l[0]+'" y="'+(b.l[1]+4)+'" text-anchor="middle" font-size="12" font-weight="600" font-family="Inter" fill="'+(b.s===3?'#111':'#fff')+'">'+b.id+'</text></g>';}
+  $('map').innerHTML=h;
+  $('legend').innerHTML=[1,2,3].map(s=>{const p=SECT[s].p[st.t];return '<span><i style="background:'+SECT[s].c+'"></i>'+SECT[s].n+': '+(p==null?'non disponibile':st.t==='due'?'25 € per 2':eur(p))+'</span>';}).join('');
+}
+function drawSeats(){
+  const b=B.find(x=>x.id===st.b);
+  if(!b){$('seats').innerHTML='<div class="empty">Scegli prima un blocco sulla pianta.</div>';$('blkname').textContent='';return;}
+  $('blkname').textContent=b.n+' · '+SECT[b.s].n;
+  let h='<div class="stage">verso l\'orchestra</div>';
+  for(let r=0;r<b.r;r++){const R=ROWS[r];h+='<div class="row"><span class="rl">'+R+'</span>';
+    for(let k=1;k<=b.k;k++){const id=b.id+'-'+R+'-'+k,bz=busy(b,R,k),on=st.sel.includes(id);
+      h+='<button class="st '+(bz?'busy':on?'on':'free')+'" style="--c:'+SECT[b.s].c+'" data-s="'+id+'" '+(bz?'disabled aria-label="Fila '+R+' posto '+k+', occupato"':'aria-pressed="'+on+'" aria-label="Fila '+R+' posto '+k+'"')+'></button>';}
+    h+='<span class="rl">'+R+'</span></div>';}
+  $('seats').innerHTML=h;
+}
+function price(){const b=B.find(x=>x.id===st.b);if(!b||!st.sel.length)return 0;return st.t==='due'?(st.sel.length===2?25:0):SECT[b.s].p[st.t]*st.sel.length;}
+function label(){return st.sel.map(id=>{const [,r,k]=id.split('-');return 'fila '+r+' posto '+k;}).join(', ');}
+function drawSum(){
+  const b=B.find(x=>x.id===st.b),n=st.sel.length,need=st.t==='due'?2:1;
+  if(!n){$('sum').innerHTML='Nessun posto scelto';$('go').disabled=true;return;}
+  const tn={int:'Intero',u35:'Under 35',due:'In due, under 35'}[st.t];
+  $('sum').innerHTML='<b>'+(n<need?'—':eur(price()))+'</b><br>'+esc(tn+' · '+SECT[b.s].n+' · '+b.id+', '+label());
+  $('go').disabled=n<need;
+}
+function lockUI(){$('unl').classList.toggle('on',unlocked);for(const x of $('tar').children)x.classList.toggle('lock',!unlocked&&x.dataset.t!=='int');if(unlocked)$('codef').style.display='none';}
+function setT(t){if(!unlocked&&t!=='int'){$('codef').style.display='flex';$('code').focus();return;}st.t=t;st.sel=[];const b=B.find(x=>x.id===st.b);if(b&&!ok(b))st.b=null;
+  for(const x of $('tar').children)x.setAttribute('aria-pressed',x.dataset.t===t);
+  $('tnote').textContent={int:'Fino a 6 posti per ordine.',u35:'Un posto per persona; 600 posti riservati agli under 35 fino al 25 aprile.',due:'Due posti vicini nel 3° settore, 25 € in tutto; entrambi under 35.'}[t];
+  drawMap();drawSeats();drawSum();}
+function pickB(id){const b=B.find(x=>x.id===id);if(!b||!ok(b))return;if(st.b!==id){st.b=id;st.sel=[];}drawMap();drawSeats();drawSum();}
+
+$('tar').addEventListener('click',e=>{const x=e.target.closest('button');if(x)setT(x.dataset.t);});
+$('map').addEventListener('click',e=>{const g=e.target.closest('.blk');if(g)pickB(g.dataset.b);});
+$('map').addEventListener('keydown',e=>{const g=e.target.closest('.blk');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pickB(g.dataset.b);}});
+$('seats').addEventListener('click',e=>{const x=e.target.closest('.st');if(!x||x.disabled)return;const id=x.dataset.s,i=st.sel.indexOf(id);
+  if(i>=0)st.sel.splice(i,1);else{if(st.sel.length>=max())st.sel.shift();st.sel.push(id);}drawSeats();drawSum();});
+$('go').addEventListener('click',()=>{const b=B.find(x=>x.id===st.b);$('dlgsum').textContent='Hai scelto: '+SECT[b.s].n+', '+b.n+', '+label()+'. Totale '+eur(price())+'.';$('dlg').classList.add('on');$('close').focus();});
+$('close').addEventListener('click',()=>$('dlg').classList.remove('on'));
+$('codef').addEventListener('submit',e=>{e.preventDefault();if($('code').value.trim().toUpperCase()==='SEOUL15'){unlocked=true;lockUI();setT('u35');}else{$('code').value='';$('code').placeholder='Codice non valido';}});
+$('play').addEventListener('click',()=>{$('listxt').textContent='Nella campagna reale qui parte l\'estratto audio: 30 secondi, poi «Scegli il tuo posto».';});
+window.addEventListener('hashchange',showSrc);
+showSrc();drawMap();drawSum();
+}
+</script>
+</body>
+</html>
